@@ -1,0 +1,75 @@
+{
+  "books": {
+    "_id": 201,
+    "isbn": "DEMO-201",
+    "title": "La file",
+    "authors": [
+      "Camille Essai"
+    ],
+    "categories": [
+      "Romans de démonstration"
+    ],
+    "tags": [
+      "demo"
+    ],
+    "copies": [
+      {
+        "id": 201,
+        "status": "libre"
+      }
+    ],
+    "queue": []
+  },
+  "members": {
+    "_id": 103,
+    "name": "Nora",
+    "suspended": false,
+    "favorites": [
+      {
+        "bookId": 201,
+        "addedAt": {
+          "$date": "2026-12-02T09:00:00Z"
+        }
+      }
+    ]
+  },
+  "loans": {
+    "_id": 1,
+    "bookId": 201,
+    "copyId": 201,
+    "memberId": 103,
+    "start": {
+      "$date": "2026-12-01T00:00:00Z"
+    },
+    "due": {
+      "$date": "2026-12-15T00:00:00Z"
+    },
+    "returned": {
+      "$date": "2026-12-18T00:00:00Z"
+    },
+    "status": "clos",
+    "amount": 6,
+    "paid": false,
+    "collectedAt": {
+      "$date": "2026-12-01T00:00:00Z"
+    },
+    "renewed": false
+  },
+  "reviews": {
+    "_id": {
+      "$oid": "6b2bebd0d73c9ecf226cc3b9"
+    },
+    "bookId": 201,
+    "memberId": 103,
+    "rating": 4,
+    "comment": "Lecture utile."
+  },
+  "activity_logs": {
+    "actor": "admin",
+    "action": "retirer",
+    "description": "Copie 201",
+    "createdAt": {
+      "$date": "2026-12-01T10:00:00Z"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="880" viewBox="0 0 960 880" role="img">
+<title>Comparaison des médianes, avant et après indexation</title>
+<rect width="960" height="880" fill="#f6f8fc"/>
+<g font-family="system-ui,sans-serif" fill="#172641">
+<text x="32" y="43" font-size="27">Folio · Jeu reel</text>
+<text x="32" y="70" font-size="15">Médianes en millisecondes, aller-retour Python. Échelle propre à chaque opération.</text>
+<rect x="22" y="91" width="916" height="176" rx="12" fill="#fff"/>
+<text x="40" y="119" font-size="18">Insérer 1 000 prêts et confirmer le commit</text>
+<text x="41" y="150" font-size="14">PostgreSQL · avant</text>
+<rect x="220" y="136" width="216.08" height="17" rx="3" fill="#809fc9"/>
+<text x="446.0840346165324" y="150" font-size="13">23,819 ms</text>
+<text x="41" y="177" font-size="14">PostgreSQL · après</text>
+<rect x="220" y="163" width="608.00" height="17" rx="3" fill="#26578c"/>
+<text x="838.0" y="177" font-size="13">67,020 ms</text>
+<text x="41" y="204" font-size="14">MongoDB · avant</text>
+<rect x="220" y="190" width="184.64" height="17" rx="3" fill="#85b4a1"/>
+<text x="414.6407639510594" y="204" font-size="13">20,353 ms</text>
+<text x="41" y="231" font-size="14">MongoDB · après</text>
+<rect x="220" y="217" width="545.04" height="17" rx="3" fill="#1c6656"/>
+<text x="775.0408833184124" y="231" font-size="13">60,080 ms</text>
+<rect x="22" y="284" width="916" height="176" rx="12" fill="#fff"/>
+<text x="40" y="312" font-size="18">Chercher un préfixe de titre</text>
+<text x="41" y="343" font-size="14">PostgreSQL · avant</text>
+<rect x="220" y="329" width="72.95" height="17" rx="3" fill="#809fc9"/>
+<text x="302.9548441806233" y="343" font-size="13">1,132 ms</text>
+<text x="41" y="370" font-size="14">PostgreSQL · après</text>
+<rect x="220" y="356" width="29.77" height="17" rx="3" fill="#26578c"/>
+<text x="259.7748569005724" y="370" font-size="13">0,462 ms</text>
+<text x="41" y="397" font-size="14">MongoDB · avant</text>
+<rect x="220" y="383" width="608.00" height="17" rx="3" fill="#85b4a1"/>
+<text x="838.0" y="397" font-size="13">9,434 ms</text>
+<text x="41" y="424" font-size="14">MongoDB · après</text>
+<rect x="220" y="410" width="77.02" height="17" rx="3" fill="#1c6656"/>
+<text x="307.0150519397923" y="424" font-size="13">1,195 ms</text>
+<rect x="22" y="477" width="916" height="176" rx="12" fill="#fff"/>
+<text x="40" y="505" font-size="18">Consulter l’historique d’un adhérent</text>
+<text x="41" y="536" font-size="14">PostgreSQL · avant</text>
+<rect x="220" y="522" width="198.98" height="17" rx="3" fill="#809fc9"/>
+<text x="428.98322536844785" y="536" font-size="13">46,278 ms</text>
+<text x="41" y="563" font-size="14">PostgreSQL · après</text>
+<rect x="220" y="549" width="2.51" height="17" rx="3" fill="#26578c"/>
+<text x="232.51104636361066" y="563" font-size="13">0,584 ms</text>
+<text x="41" y="590" font-size="14">MongoDB · avant</text>
+<rect x="220" y="576" width="608.00" height="17" rx="3" fill="#85b4a1"/>
+<text x="838.0" y="590" font-size="13">141,404 ms</text>
+<text x="41" y="617" font-size="14">MongoDB · après</text>
+<rect x="220" y="603" width="6.06" height="17" rx="3" fill="#1c6656"/>
+<text x="236.06262906282709" y="617" font-size="13">1,410 ms</text>
+<rect x="22" y="670" width="916" height="176" rx="12" fill="#fff"/>
+<text x="40" y="698" font-size="18">Compter les prêts par mois</text>
+<text x="41" y="729" font-size="14">PostgreSQL · avant</text>
+<rect x="220" y="715" width="203.54" height="17" rx="3" fill="#809fc9"/>
+<text x="433.5383272658652" y="729" font-size="13">85,152 ms</text>
+<text x="41" y="756" font-size="14">PostgreSQL · après</text>
+<rect x="220" y="742" width="308.97" height="17" rx="3" fill="#26578c"/>
+<text x="538.9670312389429" y="756" font-size="13">129,259 ms</text>
+<text x="41" y="783" font-size="14">MongoDB · avant</text>
+<rect x="220" y="769" width="469.74" height="17" rx="3" fill="#85b4a1"/>
+<text x="699.7382156139674" y="783" font-size="13">196,519 ms</text>
+<text x="41" y="810" font-size="14">MongoDB · après</text>
+<rect x="220" y="796" width="608.00" height="17" rx="3" fill="#1c6656"/>
+<text x="838.0" y="810" font-size="13">254,362 ms</text>
+</g>
+</svg>

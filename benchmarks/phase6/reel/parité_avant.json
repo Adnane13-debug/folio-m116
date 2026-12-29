@@ -1,0 +1,26 @@
+{
+  "volumes_logiques": {
+    "books": 10000,
+    "copies": 30000,
+    "members": 5000,
+    "loans": 200000,
+    "reviews": 20000,
+    "reservations": 0,
+    "penalties": 0,
+    "favorites": 0
+  },
+  "résultats_mesurés": {
+    "recherche": 18,
+    "historique": 40,
+    "mois": 28,
+    "retards": 2000
+  },
+  "requêtes_métier": {
+    "catalogue": 4,
+    "retards": 2000,
+    "top": 10,
+    "mois": 28,
+    "historique": 40,
+    "categories": 29
+  }
+}

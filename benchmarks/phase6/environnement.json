@@ -1,0 +1,43 @@
+{
+  "machine": {
+    "système": "Windows-11-10.0.26300-SP0",
+    "processeur": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "processeurs_logiques": 8,
+    "coeurs": 4,
+    "alimentation": "GUID du mode de gestion de l’alimentation : 381b4222-f694-41f0-9685-ff5bb260df2e  (Utilisation normale)",
+    "cpu": "Intel(R) Core(TM) i7-1065G7 CPU @ 1.30GHz",
+    "memoire_octets": 8345964544
+  },
+  "instant_utc": "2026-12-25T20:11:24.230115+00:00",
+  "python": "3.12.10",
+  "psycopg": "3.2.9",
+  "pymongo": "4.13.2",
+  "postgresql": {
+    "version": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+    "paramètres": {
+      "fsync": "on",
+      "full_page_writes": "on",
+      "max_parallel_workers_per_gather": "2",
+      "shared_buffers": "128MB",
+      "synchronous_commit": "on",
+      "TimeZone": "UTC",
+      "work_mem": "4096kB"
+    },
+    "shared_buffers_relevé": "16384 blocs de 8 kB (pg_settings)"
+  },
+  "mongodb": {
+    "version": "8.2.6",
+    "moteur": "wiredTiger",
+    "cache_octets": 321912832,
+    "replica_set": "rs0",
+    "membres": 1,
+    "write_concern_insertion": {
+      "j": true,
+      "w": "majority"
+    }
+  },
+  "transport": "TCP boucle locale, pilote Python, sans interface",
+  "échauffements": 2,
+  "répétitions": 10,
+  "lot": 1000
+}

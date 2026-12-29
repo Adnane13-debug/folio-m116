@@ -1,0 +1,432 @@
+{
+  "pg_estimé": {
+    "Plan": {
+      "Node Type": "Sort",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 4868.82,
+      "Total Cost": 4882.11,
+      "Plan Rows": 5316,
+      "Plan Width": 20,
+      "Disabled": false,
+      "Sort Key": [
+        "due_date",
+        "id"
+      ],
+      "Plans": [
+        {
+          "Node Type": "Bitmap Heap Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "loans",
+          "Alias": "loans",
+          "Startup Cost": 162.91,
+          "Total Cost": 4539.86,
+          "Plan Rows": 5316,
+          "Plan Width": 20,
+          "Disabled": false,
+          "Recheck Cond": "((status = 'actif'::text) AND (due_date < '2026-12-23'::date))",
+          "Filter": "(collected_at IS NOT NULL)",
+          "Plans": [
+            {
+              "Node Type": "Bitmap Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Index Name": "retards",
+              "Startup Cost": 0.0,
+              "Total Cost": 161.58,
+              "Plan Rows": 5316,
+              "Plan Width": 0,
+              "Disabled": false,
+              "Index Cond": "((status = 'actif'::text) AND (due_date < '2026-12-23'::date))"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pg_réel": {
+    "Plan": {
+      "Node Type": "Sort",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 4868.82,
+      "Total Cost": 4882.11,
+      "Plan Rows": 5316,
+      "Plan Width": 20,
+      "Actual Startup Time": 1.051,
+      "Actual Total Time": 1.123,
+      "Actual Rows": 2000.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Sort Key": [
+        "due_date",
+        "id"
+      ],
+      "Sort Method": "quicksort",
+      "Sort Space Used": 127,
+      "Sort Space Type": "Memory",
+      "Shared Hit Blocks": 60,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Bitmap Heap Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "loans",
+          "Alias": "loans",
+          "Startup Cost": 162.91,
+          "Total Cost": 4539.86,
+          "Plan Rows": 5316,
+          "Plan Width": 20,
+          "Actual Startup Time": 0.105,
+          "Actual Total Time": 0.413,
+          "Actual Rows": 2000.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Recheck Cond": "((status = 'actif'::text) AND (due_date < '2026-12-23'::date))",
+          "Rows Removed by Index Recheck": 0,
+          "Filter": "(collected_at IS NOT NULL)",
+          "Rows Removed by Filter": 0,
+          "Exact Heap Blocks": 48,
+          "Lossy Heap Blocks": 0,
+          "Shared Hit Blocks": 60,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Index Name": "retards",
+              "Startup Cost": 0.0,
+              "Total Cost": 161.58,
+              "Plan Rows": 5316,
+              "Plan Width": 0,
+              "Actual Startup Time": 0.087,
+              "Actual Total Time": 0.087,
+              "Actual Rows": 2000.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Index Cond": "((status = 'actif'::text) AND (due_date < '2026-12-23'::date))",
+              "Index Searches": 1,
+              "Shared Hit Blocks": 12,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.08,
+    "Triggers": [],
+    "Execution Time": 1.195
+  },
+  "mongo": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "m116_test_mongo.loans",
+      "parsedQuery": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "collectedAt": {
+                  "$not": {
+                    "$eq": null
+                  }
+                }
+              },
+              {
+                "collectedAt": {
+                  "$not": {
+                    "$exists": true
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "status": {
+              "$eq": "actif"
+            }
+          },
+          {
+            "due": {
+              "$lt": "2026-12-23 00:00:00"
+            }
+          }
+        ]
+      },
+      "indexFilterSet": false,
+      "queryHash": "3262C213",
+      "planCacheShapeHash": "3262C213",
+      "planCacheKey": "D592FB58",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "prunedSimilarIndexes": false,
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "memberId": 1,
+          "copyId": 1,
+          "due": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "$or": [
+              {
+                "collectedAt": {
+                  "$not": {
+                    "$eq": null
+                  }
+                }
+              },
+              {
+                "collectedAt": {
+                  "$not": {
+                    "$exists": true
+                  }
+                }
+              }
+            ]
+          },
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "status": 1,
+              "due": 1,
+              "_id": 1
+            },
+            "indexName": "status_1_due_1__id_1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": [],
+              "due": [],
+              "_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"actif\", \"actif\"]"
+              ],
+              "due": [
+                "[new Date(-9223372036854775808), new Date(1797984000000))"
+              ],
+              "_id": [
+                "[MinKey, MaxKey]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 2000,
+      "executionTimeMillis": 7,
+      "totalKeysExamined": 2000,
+      "totalDocsExamined": 2000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 2000,
+        "executionTimeMillisEstimate": 0,
+        "works": 2001,
+        "advanced": 2000,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "memberId": 1,
+          "copyId": 1,
+          "due": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "$or": [
+              {
+                "collectedAt": {
+                  "$not": {
+                    "$eq": null
+                  }
+                }
+              },
+              {
+                "collectedAt": {
+                  "$not": {
+                    "$exists": true
+                  }
+                }
+              }
+            ]
+          },
+          "nReturned": 2000,
+          "executionTimeMillisEstimate": 0,
+          "works": 2001,
+          "advanced": 2000,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 2000,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 2000,
+            "executionTimeMillisEstimate": 0,
+            "works": 2001,
+            "advanced": 2000,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "status": 1,
+              "due": 1,
+              "_id": 1
+            },
+            "indexName": "status_1_due_1__id_1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": [],
+              "due": [],
+              "_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"actif\", \"actif\"]"
+              ],
+              "due": [
+                "[new Date(-9223372036854775808), new Date(1797984000000))"
+              ],
+              "_id": [
+                "[MinKey, MaxKey]"
+              ]
+            },
+            "keysExamined": 2000,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "queryShapeHash": "AFD5FCBD54D2F50A7AE0F5DA729E1A15AB3699E267B54ABF356BAD764C48EF61",
+    "command": {
+      "find": "loans",
+      "filter": {
+        "status": "actif",
+        "due": {
+          "$lt": "2026-12-23 00:00:00"
+        },
+        "$or": [
+          {
+            "collectedAt": {
+              "$exists": false
+            }
+          },
+          {
+            "collectedAt": {
+              "$ne": null
+            }
+          }
+        ]
+      },
+      "projection": {
+        "memberId": 1,
+        "copyId": 1,
+        "due": 1
+      },
+      "sort": {
+        "due": 1,
+        "_id": 1
+      },
+      "$db": "m116_test_mongo"
+    },
+    "serverInfo": {
+      "host": "DESKTOP-DK8LLF2",
+      "port": 27028,
+      "version": "8.2.6",
+      "gitVersion": "5d25c835745d06f712320b6cdae9d50b7b43663e"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "ok": 1.0,
+    "$clusterTime": {
+      "clusterTime": "Timestamp(1798229599, 3)",
+      "signature": {
+        "hash": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+        "keyId": 0
+      }
+    },
+    "operationTime": "Timestamp(1798229599, 3)"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "recherche": [
+    "SELECT id, title FROM books WHERE title LIKE %s",
+    [
+      "Harry Potter%"
+    ],
+    {
+      "find": "books",
+      "filter": {
+        "title": {
+          "$regex": "^Harry Potter"
+        }
+      },
+      "projection": {
+        "title": 1
+      }
+    }
+  ],
+  "historique": [
+    "SELECT id, copy_id, start_date, due_date, returned FROM loans\n               WHERE member_id = %s ORDER BY start_date DESC, id DESC",
+    [
+      42
+    ],
+    {
+      "find": "loans",
+      "filter": {
+        "memberId": 42
+      },
+      "projection": {
+        "copyId": 1,
+        "start": 1,
+        "due": 1,
+        "returned": 1
+      },
+      "sort": {
+        "start": -1,
+        "_id": -1
+      }
+    }
+  ],
+  "mois": [
+    "SELECT to_char(start_date, 'YYYY-MM') AS mois, count(*) FROM loans\n               GROUP BY mois ORDER BY mois",
+    [],
+    {
+      "aggregate": "loans",
+      "pipeline": [
+        {
+          "$group": {
+            "_id": {
+              "$dateToString": {
+                "date": "$start",
+                "format": "%Y-%m"
+              }
+            },
+            "n": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "cursor": {}
+    }
+  ],
+  "retards": [
+    "SELECT id, member_id, copy_id, due_date FROM loans\n               WHERE status = 'actif' AND collected_at IS NOT NULL AND due_date < DATE '2026-12-23'\n               ORDER BY due_date, id",
+    [],
+    {
+      "find": "loans",
+      "filter": {
+        "status": "actif",
+        "due": {
+          "$lt": "2026-12-23 00:00:00"
+        },
+        "$or": [
+          {
+            "collectedAt": {
+              "$exists": false
+            }
+          },
+          {
+            "collectedAt": {
+              "$ne": null
+            }
+          }
+        ]
+      },
+      "projection": {
+        "memberId": 1,
+        "copyId": 1,
+        "due": 1
+      },
+      "sort": {
+        "due": 1,
+        "_id": 1
+      }
+    }
+  ]
+}

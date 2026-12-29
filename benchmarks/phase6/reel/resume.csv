@@ -1,0 +1,17 @@
+phase,opération,moteur,n,médiane_ms,min_ms,max_ms,étendue_ms,écart_type_ms
+avant,insertion,PostgreSQL,10,23.819,22.578,25.966,3.388,0.978
+avant,insertion,MongoDB,10,20.353,19.249,24.076,4.827,1.403
+avant,recherche,PostgreSQL,10,1.132,1.014,1.883,0.87,0.264
+avant,recherche,MongoDB,10,9.434,8.877,10.226,1.35,0.436
+avant,historique,PostgreSQL,10,46.278,44.886,157.149,112.263,44.528
+avant,historique,MongoDB,10,141.404,130.305,148.067,17.763,6.238
+avant,mois,PostgreSQL,10,85.152,68.394,150.256,81.861,27.79
+avant,mois,MongoDB,10,196.519,181.594,310.618,129.024,42.043
+après,insertion,PostgreSQL,10,67.02,28.825,88.13,59.305,19.566
+après,insertion,MongoDB,10,60.08,33.836,92.857,59.021,16.954
+après,recherche,PostgreSQL,10,0.462,0.304,0.749,0.444,0.145
+après,recherche,MongoDB,10,1.195,0.841,1.921,1.081,0.39
+après,historique,PostgreSQL,10,0.584,0.323,0.92,0.597,0.183
+après,historique,MongoDB,10,1.41,1.216,1.68,0.465,0.126
+après,mois,PostgreSQL,10,129.259,97.626,173.009,75.383,24.474
+après,mois,MongoDB,10,254.362,200.272,399.303,199.031,69.242

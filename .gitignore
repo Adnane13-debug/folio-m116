@@ -1,0 +1,29 @@
+/.env
+/.env.*
+!/.env.example
+/.folio/
+/.venv/
+/venv/
+/.profil/
+/backups/
+/folio-source-avant-phase*.zip
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/.coverage
+/htmlcov/
+
+# Local archives and configuration
+*.zip
+/.vscode/
+/.streamlit/secrets.toml
+*.log
+*.dump
+*.bak
+*.sqlite3
+
+# Old project versions
+/docs/archives/
+/benchmarks/archives/

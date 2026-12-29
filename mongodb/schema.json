@@ -1,0 +1,385 @@
+{
+  "books": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "isbn",
+        "title",
+        "authors",
+        "categories",
+        "tags",
+        "copies",
+        "queue"
+      ],
+      "properties": {
+        "_id": {
+          "bsonType": "int"
+        },
+        "isbn": {
+          "bsonType": "string"
+        },
+        "title": {
+          "bsonType": "string"
+        },
+        "authors": {
+          "bsonType": "array",
+          "minItems": 1,
+          "items": {
+            "bsonType": "string"
+          }
+        },
+        "categories": {
+          "bsonType": "array",
+          "minItems": 1,
+          "items": {
+            "bsonType": "string"
+          }
+        },
+        "tags": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "string"
+          }
+        },
+        "copies": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "object",
+            "required": [
+              "id",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "bsonType": "int"
+              },
+              "status": {
+                "enum": [
+                  "libre",
+                  "sorti",
+                  "reserve"
+                ]
+              }
+            }
+          }
+        },
+        "queue": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "object",
+            "required": [
+              "memberId",
+              "copyId"
+            ],
+            "properties": {
+              "memberId": {
+                "bsonType": "int"
+              },
+              "copyId": {
+                "bsonType": [
+                  "int",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "members": {
+    "$and": [
+      {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "_id",
+            "name",
+            "suspended"
+          ],
+          "properties": {
+            "_id": {
+              "bsonType": "int"
+            },
+            "name": {
+              "bsonType": "string"
+            },
+            "suspended": {
+              "bsonType": "bool"
+            },
+            "favorites": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "object",
+                "required": [
+                  "bookId",
+                  "addedAt"
+                ],
+                "properties": {
+                  "bookId": {
+                    "bsonType": "int"
+                  },
+                  "addedAt": {
+                    "bsonType": "date"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "$expr": {
+          "$eq": [
+            {
+              "$size": {
+                "$ifNull": [
+                  "$favorites",
+                  []
+                ]
+              }
+            },
+            {
+              "$size": {
+                "$setUnion": [
+                  {
+                    "$map": {
+                      "input": {
+                        "$ifNull": [
+                          "$favorites",
+                          []
+                        ]
+                      },
+                      "as": "f",
+                      "in": "$$f.bookId"
+                    }
+                  },
+                  []
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "reviews": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "memberId",
+        "bookId",
+        "rating"
+      ],
+      "properties": {
+        "memberId": {
+          "bsonType": "int"
+        },
+        "bookId": {
+          "bsonType": "int"
+        },
+        "rating": {
+          "bsonType": "int",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "comment": {
+          "bsonType": "string",
+          "maxLength": 1000
+        }
+      }
+    }
+  },
+  "loans": {
+    "$and": [
+      {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "memberId",
+            "bookId",
+            "copyId",
+            "start",
+            "due",
+            "returned",
+            "status",
+            "amount",
+            "paid"
+          ],
+          "properties": {
+            "memberId": {
+              "bsonType": "int"
+            },
+            "bookId": {
+              "bsonType": "int"
+            },
+            "copyId": {
+              "bsonType": "int"
+            },
+            "start": {
+              "bsonType": "date"
+            },
+            "due": {
+              "bsonType": "date"
+            },
+            "returned": {
+              "bsonType": [
+                "null",
+                "date"
+              ]
+            },
+            "status": {
+              "enum": [
+                "actif",
+                "clos"
+              ]
+            },
+            "amount": {
+              "bsonType": "int",
+              "minimum": 0
+            },
+            "paid": {
+              "bsonType": "bool"
+            },
+            "renewed": {
+              "bsonType": "bool"
+            },
+            "collectedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$expr": {
+          "$and": [
+            {
+              "$eq": [
+                "$due",
+                {
+                  "$dateAdd": {
+                    "startDate": "$start",
+                    "unit": "day",
+                    "amount": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$renewed",
+                            true
+                          ]
+                        },
+                        21,
+                        14
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "$eq": [
+                {
+                  "$eq": [
+                    "$returned",
+                    null
+                  ]
+                },
+                {
+                  "$eq": [
+                    "$status",
+                    "actif"
+                  ]
+                }
+              ]
+            },
+            {
+              "$or": [
+                {
+                  "$eq": [
+                    "$returned",
+                    null
+                  ]
+                },
+                {
+                  "$gte": [
+                    "$returned",
+                    "$start"
+                  ]
+                }
+              ]
+            },
+            {
+              "$or": [
+                {
+                  "$eq": [
+                    {
+                      "$type": "$collectedAt"
+                    },
+                    "missing"
+                  ]
+                },
+                {
+                  "$eq": [
+                    "$collectedAt",
+                    "$start"
+                  ]
+                },
+                {
+                  "$and": [
+                    {
+                      "$eq": [
+                        "$collectedAt",
+                        null
+                      ]
+                    },
+                    {
+                      "$eq": [
+                        "$returned",
+                        null
+                      ]
+                    },
+                    {
+                      "$ne": [
+                        "$renewed",
+                        true
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "activity_logs": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "actor",
+        "action",
+        "description",
+        "createdAt"
+      ],
+      "properties": {
+        "actor": {
+          "bsonType": "string"
+        },
+        "action": {
+          "bsonType": "string"
+        },
+        "description": {
+          "bsonType": "string"
+        },
+        "createdAt": {
+          "bsonType": "date"
+        }
+      }
+    }
+  }
+}

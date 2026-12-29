@@ -1,0 +1,274 @@
+{
+  "pg_estimé": {
+    "Plan": {
+      "Node Type": "Bitmap Heap Scan",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Relation Name": "books",
+      "Alias": "books",
+      "Startup Cost": 78.36,
+      "Total Cost": 273.72,
+      "Plan Rows": 909,
+      "Plan Width": 16,
+      "Disabled": false,
+      "Recheck Cond": "(title ~~ 'Atlas 00%'::text)",
+      "Plans": [
+        {
+          "Node Type": "Bitmap Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Index Name": "titre",
+          "Startup Cost": 0.0,
+          "Total Cost": 78.13,
+          "Plan Rows": 909,
+          "Plan Width": 0,
+          "Disabled": false,
+          "Index Cond": "(title ~~ 'Atlas 00%'::text)"
+        }
+      ]
+    }
+  },
+  "pg_réel": {
+    "Plan": {
+      "Node Type": "Bitmap Heap Scan",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Relation Name": "books",
+      "Alias": "books",
+      "Startup Cost": 78.36,
+      "Total Cost": 273.72,
+      "Plan Rows": 909,
+      "Plan Width": 16,
+      "Actual Startup Time": 0.523,
+      "Actual Total Time": 0.737,
+      "Actual Rows": 999.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Recheck Cond": "(title ~~ 'Atlas 00%'::text)",
+      "Rows Removed by Index Recheck": 0,
+      "Exact Heap Blocks": 15,
+      "Lossy Heap Blocks": 0,
+      "Shared Hit Blocks": 46,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Bitmap Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Index Name": "titre",
+          "Startup Cost": 0.0,
+          "Total Cost": 78.13,
+          "Plan Rows": 909,
+          "Plan Width": 0,
+          "Actual Startup Time": 0.504,
+          "Actual Total Time": 0.504,
+          "Actual Rows": 999.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Index Cond": "(title ~~ 'Atlas 00%'::text)",
+          "Index Searches": 1,
+          "Shared Hit Blocks": 31,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 1,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.088,
+    "Triggers": [],
+    "Execution Time": 0.919
+  },
+  "mongo": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "m116_test_mongo.books",
+      "parsedQuery": {
+        "title": {
+          "$regex": "^Atlas 00"
+        }
+      },
+      "indexFilterSet": false,
+      "queryHash": "C96E7D5E",
+      "planCacheShapeHash": "C96E7D5E",
+      "planCacheKey": "7C74D774",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "prunedSimilarIndexes": false,
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "title": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "title": 1
+            },
+            "indexName": "title_1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "title": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "title": [
+                "[\"Atlas 00\", \"Atlas 01\")",
+                "[/^Atlas 00/, /^Atlas 00/]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 999,
+      "executionTimeMillis": 2,
+      "totalKeysExamined": 1000,
+      "totalDocsExamined": 999,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 999,
+        "executionTimeMillisEstimate": 0,
+        "works": 1001,
+        "advanced": 999,
+        "needTime": 1,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "title": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 999,
+          "executionTimeMillisEstimate": 0,
+          "works": 1001,
+          "advanced": 999,
+          "needTime": 1,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 999,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 999,
+            "executionTimeMillisEstimate": 0,
+            "works": 1001,
+            "advanced": 999,
+            "needTime": 1,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "title": 1
+            },
+            "indexName": "title_1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "title": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "title": [
+                "[\"Atlas 00\", \"Atlas 01\")",
+                "[/^Atlas 00/, /^Atlas 00/]"
+              ]
+            },
+            "keysExamined": 1000,
+            "seeks": 2,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "queryShapeHash": "39ED2F48FF46985342271E633776C3830E67284CF298930909111D16B97FB090",
+    "command": {
+      "find": "books",
+      "filter": {
+        "title": {
+          "$regex": "^Atlas 00"
+        }
+      },
+      "projection": {
+        "title": 1
+      },
+      "$db": "m116_test_mongo"
+    },
+    "serverInfo": {
+      "host": "DESKTOP-DK8LLF2",
+      "port": 27028,
+      "version": "8.2.6",
+      "gitVersion": "5d25c835745d06f712320b6cdae9d50b7b43663e"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "ok": 1.0,
+    "$clusterTime": {
+      "clusterTime": "Timestamp(1798229533, 8)",
+      "signature": {
+        "hash": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+        "keyId": 0
+      }
+    },
+    "operationTime": "Timestamp(1798229533, 8)"
+  }
+}

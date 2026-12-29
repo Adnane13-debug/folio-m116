@@ -1,0 +1,9 @@
+phase,opération,pg_noeuds,pg_lignes_estimées,pg_lignes_réelles,pg_plan_ms,pg_exécution_ms,mongo_étapes,mongo_documents,mongo_clés,mongo_résultats,mongo_exécution_ms,mongo_périmètre
+avant,recherche,Seq Scan,1,18.0,0.051,0.813,PROJECTION_SIMPLE / COLLSCAN,10000,0,18,10,requête
+avant,historique,Gather Merge / Sort / Seq Scan,40,40.0,0.115,153.744,SORT / PROJECTION_SIMPLE / COLLSCAN,200000,0,40,173,requête
+avant,mois,Aggregate / Gather Merge / Sort / Aggregate / Seq Scan,64,28.0,0.073,148.961,GROUP / COLLSCAN,200000,0,28,218,curseur seulement
+avant,retards,Gather Merge / Sort / Seq Scan,5038,2000.0,0.053,49.567,SORT / PROJECTION_SIMPLE / COLLSCAN,200000,0,2000,259,requête
+après,recherche,Bitmap Heap Scan / Bitmap Index Scan,1,18.0,0.149,0.25,PROJECTION_SIMPLE / FETCH / IXSCAN,18,19,18,1,requête
+après,historique,Sort / Bitmap Heap Scan / Bitmap Index Scan,40,40.0,0.129,0.171,PROJECTION_SIMPLE / FETCH / IXSCAN,40,40,40,1,requête
+après,mois,Aggregate / Gather Merge / Sort / Aggregate / Seq Scan,64,28.0,0.1,182.751,GROUP / COLLSCAN,200000,0,28,296,curseur seulement
+après,retards,Sort / Bitmap Heap Scan / Bitmap Index Scan,5316,2000.0,0.08,1.195,PROJECTION_SIMPLE / FETCH / IXSCAN,2000,2000,2000,7,requête

@@ -1,0 +1,334 @@
+{
+  "pg_estimé": {
+    "Plan": {
+      "Node Type": "Gather Merge",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 6121.04,
+      "Total Cost": 6125.7,
+      "Plan Rows": 40,
+      "Plan Width": 24,
+      "Disabled": false,
+      "Workers Planned": 2,
+      "Plans": [
+        {
+          "Node Type": "Sort",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 5121.01,
+          "Total Cost": 5121.06,
+          "Plan Rows": 17,
+          "Plan Width": 24,
+          "Disabled": false,
+          "Sort Key": [
+            "start_date DESC",
+            "id DESC"
+          ],
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": true,
+              "Async Capable": false,
+              "Relation Name": "loans",
+              "Alias": "loans",
+              "Startup Cost": 0.0,
+              "Total Cost": 5120.67,
+              "Plan Rows": 17,
+              "Plan Width": 24,
+              "Disabled": false,
+              "Filter": "(member_id = '42'::smallint)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pg_réel": {
+    "Plan": {
+      "Node Type": "Gather Merge",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 6121.04,
+      "Total Cost": 6125.7,
+      "Plan Rows": 40,
+      "Plan Width": 24,
+      "Actual Startup Time": 71.416,
+      "Actual Total Time": 80.126,
+      "Actual Rows": 40.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Workers Planned": 2,
+      "Workers Launched": 2,
+      "Shared Hit Blocks": 4169,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Sort",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 5121.01,
+          "Total Cost": 5121.06,
+          "Plan Rows": 17,
+          "Plan Width": 24,
+          "Actual Startup Time": 7.756,
+          "Actual Total Time": 7.757,
+          "Actual Rows": 13.33,
+          "Actual Loops": 3,
+          "Disabled": false,
+          "Sort Key": [
+            "start_date DESC",
+            "id DESC"
+          ],
+          "Sort Method": "quicksort",
+          "Sort Space Used": 26,
+          "Sort Space Type": "Memory",
+          "Shared Hit Blocks": 4169,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Workers": [
+            {
+              "Worker Number": 0,
+              "Sort Method": "quicksort",
+              "Sort Space Used": 25,
+              "Sort Space Type": "Memory"
+            },
+            {
+              "Worker Number": 1,
+              "Sort Method": "quicksort",
+              "Sort Space Used": 25,
+              "Sort Space Type": "Memory"
+            }
+          ],
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": true,
+              "Async Capable": false,
+              "Relation Name": "loans",
+              "Alias": "loans",
+              "Startup Cost": 0.0,
+              "Total Cost": 5120.67,
+              "Plan Rows": 17,
+              "Plan Width": 24,
+              "Actual Startup Time": 0.505,
+              "Actual Total Time": 7.618,
+              "Actual Rows": 13.33,
+              "Actual Loops": 3,
+              "Disabled": false,
+              "Filter": "(member_id = '42'::smallint)",
+              "Rows Removed by Filter": 66653,
+              "Shared Hit Blocks": 4079,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Workers": []
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.102,
+    "Triggers": [],
+    "Execution Time": 80.171
+  },
+  "mongo": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "m116_test_mongo.loans",
+      "parsedQuery": {
+        "memberId": {
+          "$eq": 42
+        }
+      },
+      "indexFilterSet": false,
+      "queryHash": "390F4E09",
+      "planCacheShapeHash": "390F4E09",
+      "planCacheKey": "14A109F2",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "prunedSimilarIndexes": false,
+      "winningPlan": {
+        "isCached": false,
+        "stage": "SORT",
+        "sortPattern": {
+          "start": -1,
+          "_id": -1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "copyId": 1,
+            "start": 1,
+            "due": 1,
+            "returned": 1
+          },
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "memberId": {
+                "$eq": 42
+              }
+            },
+            "direction": "forward"
+          }
+        }
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 40,
+      "executionTimeMillis": 343,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 200000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "SORT",
+        "nReturned": 40,
+        "executionTimeMillisEstimate": 297,
+        "works": 200042,
+        "advanced": 40,
+        "needTime": 200001,
+        "needYield": 0,
+        "saveState": 20,
+        "restoreState": 20,
+        "isEOF": 1,
+        "sortPattern": {
+          "start": -1,
+          "_id": -1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "totalDataSizeSorted": 7032,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledRecords": 0,
+        "spilledBytes": 0,
+        "spilledDataStorageSize": 0,
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "nReturned": 40,
+          "executionTimeMillisEstimate": 265,
+          "works": 200001,
+          "advanced": 40,
+          "needTime": 199960,
+          "needYield": 0,
+          "saveState": 20,
+          "restoreState": 20,
+          "isEOF": 1,
+          "transformBy": {
+            "copyId": 1,
+            "start": 1,
+            "due": 1,
+            "returned": 1
+          },
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "memberId": {
+                "$eq": 42
+              }
+            },
+            "nReturned": 40,
+            "executionTimeMillisEstimate": 216,
+            "works": 200001,
+            "advanced": 40,
+            "needTime": 199960,
+            "needYield": 0,
+            "saveState": 20,
+            "restoreState": 20,
+            "isEOF": 1,
+            "direction": "forward",
+            "docsExamined": 200000
+          }
+        }
+      }
+    },
+    "queryShapeHash": "C4DF2F0894859E9199A3B32AB89389BB08267431641CE44D5528D90F78415364",
+    "command": {
+      "find": "loans",
+      "filter": {
+        "memberId": 42
+      },
+      "projection": {
+        "copyId": 1,
+        "start": 1,
+        "due": 1,
+        "returned": 1
+      },
+      "sort": {
+        "start": -1,
+        "_id": -1
+      },
+      "$db": "m116_test_mongo"
+    },
+    "serverInfo": {
+      "host": "DESKTOP-DK8LLF2",
+      "port": 27028,
+      "version": "8.2.6",
+      "gitVersion": "5d25c835745d06f712320b6cdae9d50b7b43663e"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "ok": 1.0,
+    "$clusterTime": {
+      "clusterTime": "Timestamp(1798229498, 192)",
+      "signature": {
+        "hash": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+        "keyId": 0
+      }
+    },
+    "operationTime": "Timestamp(1798229498, 192)"
+  }
+}

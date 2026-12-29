@@ -1,0 +1,20 @@
+digraph modele {
+ graph [rankdir=LR,bgcolor="white",nodesep=0.24,ranksep=0.42,pad=0.1]
+ node [shape=box,style="rounded,filled",fillcolor="#E9F5F3",color="#167A76",fontname="DejaVu Sans",fontsize=14]
+ edge [color="#416479",arrowsize=.7]
+ authors -> book_authors
+ books -> book_authors
+ categories -> books
+ books -> copies
+ copies -> loans
+ members -> loans
+ loans -> penalties [label=" 0..1"]
+ members -> reviews
+ books -> reviews
+ members -> reservations
+ books -> reservations
+ copies -> reservations [style=dashed,label=" 0..1"]
+ members -> favorites
+ books -> favorites
+ activity_logs [label="activity_logs\nacteur, action, description, date"]
+}

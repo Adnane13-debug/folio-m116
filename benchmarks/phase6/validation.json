@@ -1,0 +1,16 @@
+{
+  "bases": [
+    "m116_test_pg",
+    "m116_test_mongo"
+  ],
+  "résultat": "réussi",
+  "scénarios": [
+    "intégrité et équivalence initiale",
+    "CRUD",
+    "COMMIT et ROLLBACK",
+    "deux prêts sur la même copie",
+    "plafond sur deux livres différents",
+    "FIFO et réattribution",
+    "droits, renouvellement, pénalités et journal"
+  ]
+}

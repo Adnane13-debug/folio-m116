@@ -1,0 +1,181 @@
+{
+  "pg_estimé": {
+    "Plan": {
+      "Node Type": "Seq Scan",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Relation Name": "books",
+      "Alias": "books",
+      "Startup Cost": 0.0,
+      "Total Cost": 309.0,
+      "Plan Rows": 909,
+      "Plan Width": 16,
+      "Disabled": false,
+      "Filter": "(title ~~ 'Atlas 00%'::text)"
+    }
+  },
+  "pg_réel": {
+    "Plan": {
+      "Node Type": "Seq Scan",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Relation Name": "books",
+      "Alias": "books",
+      "Startup Cost": 0.0,
+      "Total Cost": 309.0,
+      "Plan Rows": 909,
+      "Plan Width": 16,
+      "Actual Startup Time": 0.028,
+      "Actual Total Time": 1.704,
+      "Actual Rows": 999.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Filter": "(title ~~ 'Atlas 00%'::text)",
+      "Rows Removed by Filter": 9001,
+      "Shared Hit Blocks": 184,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning": {
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.098,
+    "Triggers": [],
+    "Execution Time": 1.755
+  },
+  "mongo": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "m116_test_mongo.books",
+      "parsedQuery": {
+        "title": {
+          "$regex": "^Atlas 00"
+        }
+      },
+      "indexFilterSet": false,
+      "queryHash": "C96E7D5E",
+      "planCacheShapeHash": "C96E7D5E",
+      "planCacheKey": "077D8B1C",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "prunedSimilarIndexes": false,
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "title": 1
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "title": {
+              "$regex": "^Atlas 00"
+            }
+          },
+          "direction": "forward"
+        }
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 999,
+      "executionTimeMillis": 21,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 999,
+        "executionTimeMillisEstimate": 9,
+        "works": 10001,
+        "advanced": 999,
+        "needTime": 9001,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "title": 1
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "title": {
+              "$regex": "^Atlas 00"
+            }
+          },
+          "nReturned": 999,
+          "executionTimeMillisEstimate": 9,
+          "works": 10001,
+          "advanced": 999,
+          "needTime": 9001,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 10000
+        }
+      }
+    },
+    "queryShapeHash": "39ED2F48FF46985342271E633776C3830E67284CF298930909111D16B97FB090",
+    "command": {
+      "find": "books",
+      "filter": {
+        "title": {
+          "$regex": "^Atlas 00"
+        }
+      },
+      "projection": {
+        "title": 1
+      },
+      "$db": "m116_test_mongo"
+    },
+    "serverInfo": {
+      "host": "DESKTOP-DK8LLF2",
+      "port": 27028,
+      "version": "8.2.6",
+      "gitVersion": "5d25c835745d06f712320b6cdae9d50b7b43663e"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "ok": 1.0,
+    "$clusterTime": {
+      "clusterTime": "Timestamp(1798229498, 192)",
+      "signature": {
+        "hash": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+        "keyId": 0
+      }
+    },
+    "operationTime": "Timestamp(1798229498, 192)"
+  }
+}

@@ -1,0 +1,238 @@
+               Université Sultan Moulay Slimane (USMS)
+
+               École Supérieure de Technologie - Khénifra
+
+
+
+
+                                   M116
+
+   Bases de données avancées & NoSQL
+
+             Cahier des charges de mini-projet
+
+    Projet 07  Gestion intelligente d'une bibliothèque
+            PostgreSQL, transactions ACID, indexation et MongoDB
+
+
+
+
+Niveau :                     Bachelor
+Filière :                    Ingénierie Informatique et Intelligence Articielle
+
+Enseignant :                 Pr. Abderrahim El Hady
+Année universitaire :        2026-2027
+
+
+
+                    Cahier des charges de mini-projet
+
+                                  2026-2027
+M116  Bases de données avancées & NoSQL                                                 2026-2027
+
+
+             Projet 07  Gestion intelligente d'une bibliothèque
+                 PostgreSQL, transactions ACID, indexation et MongoDB
+
+
+
+                     M116  Bases de données avancées & NoSQL    |   2026-2027
+
+
+
+
+1 Présentation générale
+Intitulé : Gestion intelligente d'une bibliothèque
+Contexte et objectif : Créer une application de bibliothèque gérant le catalogue, les exemplaires,
+les adhérents, les emprunts, retours, réservations et pénalités.
+Objectif pédagogique : concevoir et réaliser une solution qui mobilise les bases relationnelles
+PostgreSQL et le modèle documentaire MongoDB, puis argumenter les choix techniques à partir
+de tests reproductibles.
+2 Fonctionnalités attendues
+  1. Gestion des ouvrages et exemplaires.
+  2. Gestion des adhérents.
+  3. Emprunt et retour d'un exemplaire.
+  4. Réservation d'un ouvrage indisponible.
+  5. Calcul des retards et pénalités simulées.
+  6. Recherche multicritère dans le catalogue.
+3 Périmètre des données
+
+3.1 Proposition de schéma relationnel PostgreSQL
+
+Les entités suivantes constituent un point de départ. Le groupe doit préciser les attributs, types,
+clés primaires, clés étrangères, contraintes d'unicité et contraintes CHECK.
+    Tables proposées
+     books
+     copies
+     members
+     loans
+     reservations
+     penalties
+Le schéma nal doit être accompagné d'un diagramme relationnel (ou MLD) et d'un dictionnaire
+de données.
+Pr. Abderrahim El Hady                                                               Page 1 sur ??
+M116  Bases de données avancées & NoSQL                                                  2026-2027
+
+
+3.2 Proposition de collections MongoDB
+
+   books (métadonnées, auteurs, tags)
+   members
+   loans
+   reviews
+Le groupe doit fournir au moins un exemple JSON/BSON par collection et justier l'utilisation de
+documents imbriqués ou de références. Les deux bases doivent représenter les mêmes informations
+métier, sans imposer une structure identique.
+4 Règles de gestion et intégrité
+  1. Un exemplaire ne peut avoir qu'un emprunt actif.
+  2. Un emprunt doit concerner un adhérent et un exemplaire existants.
+  3. Le retour clôture l'emprunt actif.
+  4. Une réservation doit être associée à un ouvrage.
+Ajouter au minimum cinq règles de gestion propres au domaine et montrer comment elles sont
+appliquées : contraintes SQL, logique applicative ou validation documentaire.
+5 Travail demandé  PostgreSQL
+  1. Transaction d'emprunt avec contrôle de disponibilité.
+  2. Transaction de retour et mise à jour de l'état de l'exemplaire.
+  3. Contraintes d'intégrité et unicité d'un emprunt actif par exemplaire.
+  4. Index sur ISBN, titre, memberId, dueDate et status.
+  5. EXPLAIN ANALYZE pour recherche de catalogue et emprunts en retard.
+  6. Fournir les scripts de création des tables, d'insertion d'un jeu de données et de suppression/-
+     recréation pour permettre une exécution reproductible.
+  7. Dénir au moins trois requêtes SQL représentatives, avec jointures, ltres, tri ou agrégations
+     selon le domaine.
+5.1 Scénarios transactionnels à documenter
+
+Pour chaque scénario, fournir le code SQL, l'état des données avant/après et une explication de
+la propriété ACID illustrée.
+    scénario nominal validé avec COMMIT ;
+    scénario d'échec annulé avec ROLLBACK ;
+Pr. Abderrahim El Hady                                                               Page 2 sur ??
+M116  Bases de données avancées & NoSQL                                              2026-2027
+
+
+   scénario de concurrence : deux sessions tentent une opération incompatible ou concurrente.
+    Expliquer le résultat observé, le niveau d'isolation et le rôle des verrous.
+6 Travail demandé  MongoDB
+  1. Stocker les métadonnées d'ouvrage en documents, avec auteurs et tags.
+  2. Comparer auteurs embarqués et référencés.
+  3. CRUD sur livres, adhérents et avis.
+  4. Index sur ISBN, title, categories et memberId.
+  5. Agrégation des emprunts par catégorie et des ouvrages les plus empruntés.
+  6. Fournir les commandes insertOne/insertMany, find, updateOne/updateMany et deleteOne
+     adaptées au projet.
+  7. Illustrer au moins un ltre avec opérateurs de comparaison/logiques et une projection.
+7 Requêtes métier obligatoires
+Réaliser et commenter les requêtes suivantes (adapter les paramètres au domaine) :
+   1. Catalogue par auteur/catégorie.
+   2. Emprunts en retard.
+   3. Top 10 des ouvrages les plus empruntés.
+   4. Nombre d'emprunts par mois.
+   5. Historique d'un adhérent.
+Au moins deux requêtes MongoDB doivent utiliser un pipeline d'agrégation comprenant plusieurs
+étapes parmi $match, $group, $project, $sort et $limit.
+8 Indexation et optimisation
+
+8.1 PostgreSQL
+
+Créer au moins deux index pertinents, dont un index composite. Justier l'ordre des colonnes de
+l'index composite à partir d'une requête réelle. Comparer le plan avant/après avec EXPLAIN et
+EXPLAIN ANALYZE. Commenter notamment le type de scan, le nombre de lignes estimé et réel, et
+le temps d'exécution.
+8.2 MongoDB
+
+Créer au moins deux index avec createIndex(), dont un index composé. Vérier les index
+présents et étudier le plan avec explain("executionStats"). Commenter COLLSCAN/IXSCAN,
+totalDocsExamined, totalKeysExamined et executionTimeMillis lorsque ces champs sont dis-
+ponibles.
+Pr. Abderrahim El Hady                                                           Page 3 sur ??
+M116  Bases de données avancées & NoSQL                                                2026-2027
+
+
+8.3 Analyse critique
+
+Expliquer le coût des index : espace supplémentaire, ralentissement potentiel des écritures et
+maintenance. Ne pas multiplier les index sans justication.
+9 Comparaison PostgreSQL / MongoDB
+Discuter du choix entre document autonome pour les métadonnées du livre et relations pour les
+exemplaires et emprunts soumis à des contraintes.
+   1. Décrire le matériel, les versions des SGBD, les paramètres et la taille des jeux de données.
+   2. Exécuter les mêmes scénarios métier logiques sur les deux systèmes.
+   3. Eectuer les mesures sans index puis avec index.
+   4. Répéter les mesures et présenter médiane et dispersion, sans se limiter à une exécution.
+   5. Expliquer les écarts observés en tenant compte de la modélisation, des index et des méca-
+      nismes propres à chaque SGBD.
+10 Contraintes techniques
+   SGBD relationnel : PostgreSQL; SGBD NoSQL : MongoDB.
+   Interface : au choix (application web, mobile, ligne de commande ou interface simple).
+   Langage de programmation : au choix, à condition de fournir les scripts SQL et MongoDB.
+   Données : jeu synthétique cohérent, avec volume susant pour observer l'eet de l'indexa-
+    tion.
+   Outils possibles : pgAdmin ou psql, MongoDB Compass ou mongosh.
+11 Organisation et livrables
+Le travail est réalisé en groupe de 2 à 3 étudiants. La durée indicative est de 3 à 4 semaines.
+Chaque groupe remet :
+  1. le rapport de conception (besoins, cas d'utilisation, modèle relationnel et modèle documen-
+      taire);
+  2. les scripts SQL de création, contraintes, données et requêtes;
+  3. les scripts MongoDB (insertion, CRUD, index et agrégations);
+  4. un jeu de données documenté et reproductible;
+  5. les résultats des tests transactionnels et des mesures de performance;
+  6. un rapport nal et une démonstration de 10 à 15 minutes.
+
+
+Pr. Abderrahim El Hady                                                              Page 4 sur ??
+M116  Bases de données avancées & NoSQL                                                 2026-2027
+
+
+
+12 Protocole expérimental minimal
+Les mesures PostgreSQL/MongoDB doivent être réalisées sur la même machine, avec versions et
+conguration précisées. Les jeux de données doivent être logiquement équivalents. Pour chaque
+opération, eectuer plusieurs répétitions après une phase de préparation; présenter au minimum
+la médiane et l'étendue des temps observés. Comparer les performances sans index puis avec index.
+Ne pas conclure à la supériorité générale d'un SGBD à partir d'un seul test.
+Opérations de référence : insertion en lot, recherche ltrée, consultation d'historique et agré-
+gation statistique. Documenter le volume, les index, les paramètres, le temps mesuré et les limites
+de l'expérience.
+13 Barème indicatif sur 20 points
+
+              Critère                                                     Points
+              Analyse des besoins et modélisation PostgreSQL/MongoDB           3
+              Implémentation PostgreSQL et requêtes                            3
+              Transactions, ACID et scénario de concurrence                    3
+              Implémentation MongoDB, CRUD et modélisation docu-               4
+              mentaire
+              Indexation et optimisation dans les deux systèmes                2
+              Agrégations, tests et comparaison expérimentale                  3
+              Qualité du rapport, démonstration et répartition du travail      2
+              Total                                                              20
+
+
+14 Consignes de qualité
+   Les données personnelles ou sensibles doivent être ctives ou anonymisées.
+   Les scripts doivent pouvoir être exécutés depuis une base vierge.
+   Chaque requête importante doit être expliquée et illustrée par un résultat.
+   Les index doivent être justiés par les requêtes réellement exécutées; un index n'améliore
+    pas toutes les opérations.
+   La démonstration doit inclure au moins un cas d'erreur ou de rollback, et une comparaison
+    avant/après indexation.
+   Les étudiants doivent être capables d'expliquer leurs choix de modélisation et leurs résultats.
+15 Questions de synthèse
+  1. Quelles données sont naturellement relationnelles dans votre application? Pourquoi?
+  2. Quelles données se prêtent à une représentation documentaire? Pourquoi?
+  3. Quel scénario exige le plus fortement une transaction ACID?
+  4. Quels index ont apporté un bénéce mesurable? Quel est leur coût potentiel?
+Pr. Abderrahim El Hady                                                               Page 5 sur ??
+M116  Bases de données avancées & NoSQL                                          2026-2027
+
+
+  5. Dans quelles conditions choisiriez-vous PostgreSQL plutôt que MongoDB, ou inversement?
+
+
+
+
+                          Fin du cahier des charges  Module M116
+
+
+Pr. Abderrahim El Hady                                                        Page 6 sur ??
+

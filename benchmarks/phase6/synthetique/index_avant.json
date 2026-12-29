@@ -1,0 +1,248 @@
+{
+  "PostgreSQL": [
+    {
+      "table": "activity_logs",
+      "nom": "activity_logs_pkey",
+      "unique": true,
+      "primaire": true,
+      "octets": 8192,
+      "définition": "CREATE UNIQUE INDEX activity_logs_pkey ON biblio.activity_logs USING btree (id)"
+    },
+    {
+      "table": "authors",
+      "nom": "authors_name_key",
+      "unique": true,
+      "primaire": false,
+      "octets": 49152,
+      "définition": "CREATE UNIQUE INDEX authors_name_key ON biblio.authors USING btree (name)"
+    },
+    {
+      "table": "authors",
+      "nom": "authors_pkey",
+      "unique": true,
+      "primaire": true,
+      "octets": 32768,
+      "définition": "CREATE UNIQUE INDEX authors_pkey ON biblio.authors USING btree (id)"
+    },
+    {
+      "table": "book_authors",
+      "nom": "book_authors_pkey",
+      "unique": true,
+      "primaire": true,
+      "octets": 245760,
+      "définition": "CREATE UNIQUE INDEX book_authors_pkey ON biblio.book_authors USING btree (book_id, author_id)"
+    },
+    {
+      "table": "books",
+      "nom": "books_isbn_key",
+      "unique": true,
+      "primaire": false,
+      "octets": 335872,
+      "définition": "CREATE UNIQUE INDEX books_isbn_key ON biblio.books USING btree (isbn)"
+    },
+    {
+      "table": "books",
+      "nom": "books_pkey",
+      "unique": true,
+      "primaire": true,
+      "octets": 245760,
+      "définition": "CREATE UNIQUE INDEX books_pkey ON biblio.books USING btree (id)"
+    },
+    {
+      "table": "categories",
+      "nom": "categories_name_key",
+      "unique": true,
+      "primaire": false,
+      "octets": 16384,
+      "définition": "CREATE UNIQUE INDEX categories_name_key ON biblio.categories USING btree (name)"
+    },
+    {
+      "table": "categories",
+      "nom": "categories_pkey",
+      "unique": true,
+      "primaire": true,
+      "octets": 16384,
+      "définition": "CREATE UNIQUE INDEX categories_pkey ON biblio.categories USING btree (id)"
+    },
+    {
+      "table": "copies",
+      "nom": "copies_id_livre_unique",
+      "unique": true,
+      "primaire": false,
+      "octets": 688128,
+      "définition": "CREATE UNIQUE INDEX copies_id_livre_unique ON biblio.copies USING btree (id, book_id)"
+    },
+    {
+      "table": "copies",
+      "nom": "copies_pkey",
+      "unique": true,
+      "primaire": true,
+      "octets": 688128,
+      "définition": "CREATE UNIQUE INDEX copies_pkey ON biblio.copies USING btree (id)"
+    },
+    {
+      "table": "favorites",
+      "nom": "favorites_pkey",
+      "unique": true,
+      "primaire": true,
+      "octets": 8192,
+      "définition": "CREATE UNIQUE INDEX favorites_pkey ON biblio.favorites USING btree (member_id, book_id)"
+    },
+    {
+      "table": "loans",
+      "nom": "actif_unique",
+      "unique": true,
+      "primaire": false,
+      "octets": 245760,
+      "définition": "CREATE UNIQUE INDEX actif_unique ON biblio.loans USING btree (copy_id) WHERE (returned IS NULL)"
+    },
+    {
+      "table": "loans",
+      "nom": "loans_pkey",
+      "unique": true,
+      "primaire": true,
+      "octets": 9003008,
+      "définition": "CREATE UNIQUE INDEX loans_pkey ON biblio.loans USING btree (id)"
+    },
+    {
+      "table": "members",
+      "nom": "members_pkey",
+      "unique": true,
+      "primaire": true,
+      "octets": 131072,
+      "définition": "CREATE UNIQUE INDEX members_pkey ON biblio.members USING btree (id)"
+    },
+    {
+      "table": "penalties",
+      "nom": "penalties_pkey",
+      "unique": true,
+      "primaire": true,
+      "octets": 8192,
+      "définition": "CREATE UNIQUE INDEX penalties_pkey ON biblio.penalties USING btree (loan_id)"
+    },
+    {
+      "table": "reservations",
+      "nom": "reservations_copy_id_key",
+      "unique": true,
+      "primaire": false,
+      "octets": 8192,
+      "définition": "CREATE UNIQUE INDEX reservations_copy_id_key ON biblio.reservations USING btree (copy_id)"
+    },
+    {
+      "table": "reservations",
+      "nom": "reservations_lecteur_livre",
+      "unique": true,
+      "primaire": false,
+      "octets": 8192,
+      "définition": "CREATE UNIQUE INDEX reservations_lecteur_livre ON biblio.reservations USING btree (member_id, book_id)"
+    },
+    {
+      "table": "reservations",
+      "nom": "reservations_pkey",
+      "unique": true,
+      "primaire": true,
+      "octets": 8192,
+      "définition": "CREATE UNIQUE INDEX reservations_pkey ON biblio.reservations USING btree (id)"
+    },
+    {
+      "table": "reviews",
+      "nom": "reviews_pkey",
+      "unique": true,
+      "primaire": true,
+      "octets": 466944,
+      "définition": "CREATE UNIQUE INDEX reviews_pkey ON biblio.reviews USING btree (member_id, book_id)"
+    }
+  ],
+  "MongoDB": {
+    "activity_logs": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_",
+        "octets": 4096
+      }
+    ],
+    "books": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_",
+        "octets": 262144
+      },
+      {
+        "v": 2,
+        "key": {
+          "isbn": 1
+        },
+        "name": "isbn_1",
+        "unique": true,
+        "octets": 565248
+      },
+      {
+        "v": 2,
+        "key": {
+          "copies.id": 1
+        },
+        "name": "copies.id_1",
+        "unique": true,
+        "octets": 1409024
+      }
+    ],
+    "loans": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_",
+        "octets": 5234688
+      },
+      {
+        "v": 2,
+        "key": {
+          "copyId": 1
+        },
+        "name": "copyId_1",
+        "unique": true,
+        "partialFilterExpression": {
+          "status": "actif"
+        },
+        "octets": 4096
+      }
+    ],
+    "members": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_",
+        "octets": 131072
+      }
+    ],
+    "reviews": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_",
+        "octets": 507904
+      },
+      {
+        "v": 2,
+        "key": {
+          "memberId": 1,
+          "bookId": 1
+        },
+        "name": "memberId_1_bookId_1",
+        "unique": true,
+        "octets": 1007616
+      }
+    ]
+  }
+}

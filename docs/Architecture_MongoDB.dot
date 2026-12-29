@@ -1,0 +1,19 @@
+digraph M {
+graph [rankdir=TB,pad=.25,bgcolor="white",ranksep=.52,nodesep=.27, label="Folio    /    MongoDB     •     m116 sur rs0",labelloc=t,fontname="DejaVu Sans Bold",fontsize=18,fontcolor="#123854"];
+node [shape=plain,fontname="DejaVu Sans",fontsize=11]; edge [color="#427581",fontname="DejaVu Sans",fontsize=10,arrowsize=.7];
+books [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#116454"><font color="white"><b>books</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">_id   ·   isbn   ·   title</td></tr><tr><td align="left" bgcolor="#F0F6F6">authors[]   ·   categories[]   ·   tags[]</td></tr><tr><td align="left" bgcolor="#F0F6F6">copies[]    →    id, status</td></tr><tr><td align="left" bgcolor="#F0F6F6">queue[]    →    memberId, copyId ?</td></tr></table>>];
+members [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#116454"><font color="white"><b>members</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">_id   ·   name</td></tr><tr><td align="left" bgcolor="#F0F6F6">suspended   ·   version ?</td></tr></table>>];
+reviews [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#193D59"><font color="white"><b>reviews</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">_id   ·   memberId   ·   bookId</td></tr><tr><td align="left" bgcolor="#F0F6F6">rating   1 à 5</td></tr><tr><td align="left" bgcolor="#F0F6F6">Unique   (memberId, bookId)</td></tr></table>>];
+loans [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#116454"><font color="white"><b>loans</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">_id   ·   memberId   ·   bookId   ·   copyId</td></tr><tr><td align="left" bgcolor="#F0F6F6">start   ·   due   ·   returned ?   ·   status</td></tr><tr><td align="left" bgcolor="#F0F6F6">amount   ·   paid</td></tr><tr><td align="left" bgcolor="#F0F6F6">Unique   copyId si status = actif</td></tr></table>>];
+activity_logs [shape=box,label="activity_logs : _id, actor, action, description, createdAt"];
+members -> books [label="favorites[].bookId",style=dashed];
+{rank=same; books; members;}
+{rank=same; loans; reviews;}
+books -> members [label="queue[].memberId",style=dashed];
+loans -> books [label="bookId et copyId"];
+loans -> members [label="memberId"];
+reviews -> books [label="bookId"];
+reviews -> members [label="memberId"];
+legende [shape=box,style="rounded",color="#B5D3CD",label="Flèche = référence logique vers le document cible\n[] = tableau embarqué     •     ? = facultatif ou nul"];
+members -> legende [style=invis];
+}

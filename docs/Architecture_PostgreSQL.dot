@@ -1,0 +1,33 @@
+digraph M {
+graph [rankdir=TB,pad=.25,bgcolor="white",ranksep=.52,nodesep=.27, label="Folio    /    PostgreSQL     •     schéma biblio",labelloc=t,fontname="DejaVu Sans Bold",fontsize=18,fontcolor="#123854"];
+node [shape=plain,fontname="DejaVu Sans",fontsize=11]; edge [color="#427581",fontname="DejaVu Sans",fontsize=10,arrowsize=.7];
+books [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#116454"><font color="white"><b>books</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">PK  id</td></tr><tr><td align="left" bgcolor="#F0F6F6">U  isbn   ·   title</td></tr><tr><td align="left" bgcolor="#F0F6F6">FK  category_id</td></tr><tr><td align="left" bgcolor="#F0F6F6">tags  text[]</td></tr></table>>];
+authors [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#193D59"><font color="white"><b>authors</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">PK  id</td></tr><tr><td align="left" bgcolor="#F0F6F6">U  name</td></tr></table>>];
+categories [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#193D59"><font color="white"><b>categories</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">PK  id</td></tr><tr><td align="left" bgcolor="#F0F6F6">U  name</td></tr></table>>];
+book_authors [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#193D59"><font color="white"><b>book_authors</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">PK + FK  book_id</td></tr><tr><td align="left" bgcolor="#F0F6F6">PK + FK  author_id</td></tr></table>>];
+copies [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#193D59"><font color="white"><b>copies</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">PK  id   ·   FK  book_id</td></tr><tr><td align="left" bgcolor="#F0F6F6">status</td></tr></table>>];
+members [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#116454"><font color="white"><b>members</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">PK  id   ·   name</td></tr><tr><td align="left" bgcolor="#F0F6F6">suspended</td></tr></table>>];
+loans [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#116454"><font color="white"><b>loans</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">PK  id</td></tr><tr><td align="left" bgcolor="#F0F6F6">FK  copy_id   ·   FK  member_id</td></tr><tr><td align="left" bgcolor="#F0F6F6">start_date   ·   due_date</td></tr><tr><td align="left" bgcolor="#F0F6F6">returned ?   ·   status calculé</td></tr></table>>];
+reviews [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#193D59"><font color="white"><b>reviews</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">PK + FK  book_id</td></tr><tr><td align="left" bgcolor="#F0F6F6">PK + FK  member_id</td></tr><tr><td align="left" bgcolor="#F0F6F6">rating  1 à 5</td></tr></table>>];
+penalties [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#193D59"><font color="white"><b>penalties</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">PK + FK  loan_id</td></tr><tr><td align="left" bgcolor="#F0F6F6">amount   ·   paid</td></tr></table>>];
+reservations [label=<<table border="0" cellborder="1" color="#C3D5DB" cellspacing="0" cellpadding="6"><tr><td bgcolor="#193D59"><font color="white"><b>reservations</b></font></td></tr><tr><td align="left" bgcolor="#F0F6F6">PK  id   ·   ordre FIFO</td></tr><tr><td align="left" bgcolor="#F0F6F6">FK  book_id   ·   FK  member_id</td></tr><tr><td align="left" bgcolor="#F0F6F6">FK + U  copy_id ?</td></tr><tr><td align="left" bgcolor="#F0F6F6">U  (book_id, member_id)</td></tr></table>>];
+favorites [shape=box,label="favorites : PK/FK (member_id, book_id) + added_at"];
+activity_logs [shape=box,label="activity_logs : PK id + actor, action, description, created_at"];
+members -> favorites [label="0..N"];
+books -> favorites [label="0..N"];
+edge [label="0..N"];
+categories -> books;
+authors -> book_authors;
+books -> book_authors;
+books -> copies;
+books -> reviews;
+members -> reviews;
+members -> loans;
+copies -> loans;
+members -> reservations;
+books -> reservations;
+copies -> reservations [label="0..1",style=dashed];
+loans -> penalties [label="0..1"];
+legende [shape=box,style="rounded",color="#B5D3CD",label="Parent → enfants     •     PK  clé primaire     •     FK  clé étrangère\nU  unique     •     ?  facultatif     •     1 seul prêt ouvert par copie"];
+penalties -> legende [style=invis];
+}
